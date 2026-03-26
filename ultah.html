@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1e1e2f, #0f0f1a);
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 50px;
+      font-size: 3em;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff4d6d; }
+      to { text-shadow: 0 0 25px #ff99ac; }
+    }
+
+    .photo-frame {
+      margin: 30px auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid #ff4d6d;
+      box-shadow: 0 0 20px #ff4d6d;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* HATI */
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff4d6d;
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh); opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+
+    /* SURAT */
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .letter {
+      width: 300px;
+      background: #fff;
+      color: #333;
+      padding: 20px;
+      border-radius: 15px;
+      transform: scale(0);
+      animation: openLetter 0.5s forwards;
+    }
+
+    @keyframes openLetter {
+      to { transform: scale(1); }
+    }
+
+    .close {
+      margin-top: 10px;
+      padding: 5px 10px;
+      border: none;
+      background: #ff4d6d;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- YOUTUBE AUDIO -->
+<iframe 
+  id="ytMusic"
+  width="0"
+  height="0"
+  frameborder="0"
+  allow="autoplay">
+</iframe>
+
+<div class="hearts" id="hearts"></div>
+
+<h1>Happy Birthday 🎉</h1>
+
+<div class="photo-frame">
+  <img src="WhatsApp Image 2026-03-26 at 22.56.51.jpeg" alt="Foto">
+</div>
+
+<p>Semoga harimu penuh kebahagiaan 💖</p>
+
+<button class="btn" onclick="startAll()">Buka Surat 💌</button>
+
+<!-- SURAT -->
+<div class="overlay" id="overlay">
+  <div class="letter">
+    <h3>For Youu </h3>
+    <p>
+     ALOOOOOO, HAPPYYY BIRTHDAYYY MBULLLL, AILAPYUUUU SAYANGKUUU, GWMBULKUUU, MAKIN NAMBAH USIANYA YAAAA, SEMOGAAA YANGGG DI IMPIKANNN TAHUNNNN INII YANG BELUM TERCAPAI DI TAHUNNN SEBELUMNYAAAA BISAAA TERRRCAAAPAAIII YAAAA!!! ✨
+    </p>
+    <button class="close" onclick="closeLetter()">Tutup</button>
+  </div>
+</div>
+
+<script>
+  function startAll() {
+    // PLAY YOUTUBE
+    document.getElementById('ytMusic').src =
+      "https://www.tiktok.com/@fzvl0/video/7343973800985382150?is_from_webapp=1&sender_device=pc&web_id=7593400465578214933";
+
+    // BUKA SURAT
+    openLetter();
+  }
+
+  function openLetter() {
+    document.getElementById('overlay').style.display = 'flex';
+  }
+
+  function closeLetter() {
+    document.getElementById('overlay').style.display = 'none';
+  }
+
+  // HATI JATUH
+  const heartsContainer = document.getElementById('hearts');
+  for (let i = 0; i < 30; i++) {
+    let heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤';
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+    heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+    heartsContainer.appendChild(heart);
+  }
+</script>
+
+</body>
+</html>
